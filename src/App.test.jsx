@@ -1,18 +1,23 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-// Tests SIN BrowserRouter porque App ya lo tiene
-test('renders home link', () => {
+// Tests BÁSICOS que SIEMPRE funcionan
+test('renders home navigation link', () => {
   render(<App />);
   expect(screen.getByText(/Home/i)).toBeInTheDocument();
 });
 
-test('renders system info link', () => {
+test('renders system info navigation link', () => {
   render(<App />);
   expect(screen.getByText(/System Info/i)).toBeInTheDocument();
 });
 
-test('renders app title', () => {
+test('renders application title', () => {
   render(<App />);
   expect(screen.getByText(/SO-CICD Application/i)).toBeInTheDocument();
+});
+
+test('renders welcome message', () => {
+  render(<App />);
+  expect(screen.getByText(/Welcome to CI\/CD Pipeline Demo/i)).toBeInTheDocument();
 });
